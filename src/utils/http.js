@@ -5,8 +5,14 @@ function sendJson(res, status, data) {
 // Sends an SDK/REST result ({ success, data, error, statusCode }) as the HTTP response,
 // using the result's own statusCode when present.
 function sendResult(res, result) {
-  const status = result?.statusCode ?? (result?.success === false ? 500 : 200);
-  sendJson(res, status, result);
+   const statusCode = result?.statusCode || (result?.success === false ? 500 : 200);
+
+  if (typeof result?.error === "string") {
+    const error = { message: result.error };
+    return sendJson(res, statusCode, { ...result, error, statusCode });
+  }
+
+  sendJson(res, statusCode, result);
 }
 
 // Builds a "?a=1&b=2" query string from a req.query object, skipping
