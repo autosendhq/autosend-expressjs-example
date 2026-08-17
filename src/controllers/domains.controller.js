@@ -5,7 +5,7 @@ import { sendResult, toQueryString } from "../utils/http.js";
 
 // POST /domains
 export const add = asyncHandler(async (req, res) => {
-  const result = await autosend.rest("domains", {
+  const result = await autosend.rest("/domains", {
     method: HTTP_METHODS.POST,
     body: JSON.stringify(req.body),
   });
@@ -14,7 +14,7 @@ export const add = asyncHandler(async (req, res) => {
 
 // GET /domains
 export const list = asyncHandler(async (req, res) => {
-  const result = await autosend.rest(`domains${toQueryString(req.query)}`);
+  const result = await autosend.rest(`/domains${toQueryString(req.query)}`);
   sendResult(res, result);
 });
 
@@ -22,14 +22,14 @@ export const list = asyncHandler(async (req, res) => {
 // :domainId is the opaque ID returned by POST/GET /domains, not the domain name.
 export const get = asyncHandler(async (req, res) => {
   const domainId = encodeURIComponent(req.params.domainId);
-  const result = await autosend.rest(`domains/${domainId}`);
+  const result = await autosend.rest(`/domains/${domainId}`);
   sendResult(res, result);
 });
 
 // DELETE /domains/:domainId
 const deleteHandler = asyncHandler(async (req, res) => {
   const domainId = encodeURIComponent(req.params.domainId);
-  const result = await autosend.rest(`domains/${domainId}`, {
+  const result = await autosend.rest(`/domains/${domainId}`, {
     method: HTTP_METHODS.DELETE,
   });
   sendResult(res, result);
@@ -38,7 +38,7 @@ const deleteHandler = asyncHandler(async (req, res) => {
 // POST /domains/:domainId/verify
 export const verify = asyncHandler(async (req, res) => {
   const domainId = encodeURIComponent(req.params.domainId);
-  const result = await autosend.rest(`domains/${domainId}/verify`, {
+  const result = await autosend.rest(`/domains/${domainId}/verify`, {
     method: HTTP_METHODS.POST,
   });
   sendResult(res, result);
@@ -47,7 +47,7 @@ export const verify = asyncHandler(async (req, res) => {
 // POST /domains/:domainId/inbound/enable
 export const enableInbound = asyncHandler(async (req, res) => {
   const domainId = encodeURIComponent(req.params.domainId);
-  const result = await autosend.rest(`domains/${domainId}/inbound/enable`, {
+  const result = await autosend.rest(`/domains/${domainId}/inbound/enable`, {
     method: HTTP_METHODS.POST,
   });
   sendResult(res, result);
@@ -56,7 +56,7 @@ export const enableInbound = asyncHandler(async (req, res) => {
 // POST /domains/:domainId/inbound/disable
 export const disableInbound = asyncHandler(async (req, res) => {
   const domainId = encodeURIComponent(req.params.domainId);
-  const result = await autosend.rest(`domains/${domainId}/inbound/disable`, {
+  const result = await autosend.rest(`/domains/${domainId}/inbound/disable`, {
     method: HTTP_METHODS.POST,
   });
   sendResult(res, result);

@@ -5,7 +5,7 @@ import { sendResult, toQueryString } from "../utils/http.js";
 
 // POST /contact-properties
 export const create = asyncHandler(async (req, res) => {
-  const result = await autosend.rest("contact-properties", {
+  const result = await autosend.rest("/contact-properties", {
     method: HTTP_METHODS.POST,
     body: JSON.stringify(req.body),
   });
@@ -15,7 +15,7 @@ export const create = asyncHandler(async (req, res) => {
 // GET /contact-properties
 export const list = asyncHandler(async (req, res) => {
   const result = await autosend.rest(
-    `contact-properties${toQueryString(req.query)}`
+    `/contact-properties${toQueryString(req.query)}`
   );
   sendResult(res, result);
 });
@@ -23,14 +23,14 @@ export const list = asyncHandler(async (req, res) => {
 // GET /contact-properties/:name
 export const get = asyncHandler(async (req, res) => {
   const name = encodeURIComponent(req.params.name);
-  const result = await autosend.rest(`contact-properties/name/${name}`);
+  const result = await autosend.rest(`/contact-properties/name/${name}`);
   sendResult(res, result);
 });
 
 // DELETE /contact-properties/:name
 const deleteHandler = asyncHandler(async (req, res) => {
   const name = encodeURIComponent(req.params.name);
-  const result = await autosend.rest(`contact-properties/name/${name}`, {
+  const result = await autosend.rest(`/contact-properties/name/${name}`, {
     method: HTTP_METHODS.DELETE,
   });
   sendResult(res, result);

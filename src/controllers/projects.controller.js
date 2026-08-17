@@ -5,7 +5,7 @@ import { sendResult, toQueryString } from "../utils/http.js";
 
 // POST /account/projects (account-level key)
 export const create = asyncHandler(async (req, res) => {
-  const result = await autosend.accountRest("account/projects", {
+  const result = await autosend.accountRest("/account/projects", {
     method: HTTP_METHODS.POST,
     body: JSON.stringify(req.body),
   });
@@ -15,7 +15,7 @@ export const create = asyncHandler(async (req, res) => {
 // GET /account/projects (account-level key)
 export const list = asyncHandler(async (req, res) => {
   const result = await autosend.accountRest(
-    `account/projects${toQueryString(req.query)}`
+    `/account/projects${toQueryString(req.query)}`
   );
   sendResult(res, result);
 });
@@ -23,14 +23,14 @@ export const list = asyncHandler(async (req, res) => {
 // GET /account/projects/:id (account-level key)
 export const get = asyncHandler(async (req, res) => {
   const id = encodeURIComponent(req.params.id);
-  const result = await autosend.accountRest(`account/projects/${id}`);
+  const result = await autosend.accountRest(`/account/projects/${id}`);
   sendResult(res, result);
 });
 
 // DELETE /account/projects/:id (account-level key)
 const deleteHandler = asyncHandler(async (req, res) => {
   const id = encodeURIComponent(req.params.id);
-  const result = await autosend.accountRest(`account/projects/${id}`, {
+  const result = await autosend.accountRest(`/account/projects/${id}`, {
     method: HTTP_METHODS.DELETE,
   });
   sendResult(res, result);

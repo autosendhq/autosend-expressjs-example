@@ -15,5 +15,5 @@ export default {
   // Not in REQUIRED_ENV_VARS so the server still starts without it.
   autosendAccountApiKey: process.env.AUTOSEND_ACCOUNT_API_KEY,
   autosendBaseUrl:
-    process.env.AUTOSEND_BASE_URL || "https://api.autosend.com/v1/",
+    process.env.AUTOSEND_BASE_URL || "https://api.autosend.com/v1",
 };

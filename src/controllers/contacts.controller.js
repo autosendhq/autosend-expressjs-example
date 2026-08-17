@@ -17,7 +17,7 @@ export const upsert = asyncHandler(async (req, res) => {
 
 // POST /contacts/bulk-update
 export const bulkUpdate = asyncHandler(async (req, res) => {
-  const result = await autosend.rest("contacts/bulk-update", {
+  const result = await autosend.rest("/contacts/bulk-update", {
     method: HTTP_METHODS.POST,
     body: JSON.stringify(req.body),
   });
@@ -26,7 +26,7 @@ export const bulkUpdate = asyncHandler(async (req, res) => {
 
 // POST /contacts/search-by-emails
 export const searchByEmails = asyncHandler(async (req, res) => {
-  const result = await autosend.rest("contacts/search/emails", {
+  const result = await autosend.rest("/contacts/search/emails", {
     method: HTTP_METHODS.POST,
     body: JSON.stringify(req.body),
   });
@@ -35,7 +35,7 @@ export const searchByEmails = asyncHandler(async (req, res) => {
 
 // POST /contacts/remove
 export const remove = asyncHandler(async (req, res) => {
-  const result = await autosend.rest("contacts/remove", {
+  const result = await autosend.rest("/contacts/remove", {
     method: HTTP_METHODS.POST,
     body: JSON.stringify(req.body),
   });
@@ -45,14 +45,14 @@ export const remove = asyncHandler(async (req, res) => {
 // GET /contacts/:id/unsubscribe-groups
 export const getUnsubscribeGroups = asyncHandler(async (req, res) => {
   const id = encodeURIComponent(req.params.id);
-  const result = await autosend.rest(`contacts/${id}/unsubscribe-groups`);
+  const result = await autosend.rest(`/contacts/${id}/unsubscribe-groups`);
   sendResult(res, result);
 });
 
 // DELETE /contacts/user-id/:userId
 export const deleteByUserId = asyncHandler(async (req, res) => {
   const userId = encodeURIComponent(req.params.userId);
-  const result = await autosend.rest(`contacts/email/userId/${userId}`, {
+  const result = await autosend.rest(`/contacts/email/userId/${userId}`, {
     method: HTTP_METHODS.DELETE,
   });
   sendResult(res, result);

@@ -5,7 +5,7 @@ import { sendResult, toQueryString } from "../utils/http.js";
 
 // POST /webhooks
 export const create = asyncHandler(async (req, res) => {
-  const result = await autosend.rest("webhooks", {
+  const result = await autosend.rest("/webhooks", {
     method: HTTP_METHODS.POST,
     body: JSON.stringify(req.body),
   });
@@ -14,21 +14,21 @@ export const create = asyncHandler(async (req, res) => {
 
 // GET /webhooks
 export const list = asyncHandler(async (req, res) => {
-  const result = await autosend.rest(`webhooks${toQueryString(req.query)}`);
+  const result = await autosend.rest(`/webhooks${toQueryString(req.query)}`);
   sendResult(res, result);
 });
 
 // GET /webhooks/:id
 export const get = asyncHandler(async (req, res) => {
   const id = encodeURIComponent(req.params.id);
-  const result = await autosend.rest(`webhooks/${id}`);
+  const result = await autosend.rest(`/webhooks/${id}`);
   sendResult(res, result);
 });
 
 // PUT /webhooks/:id
 export const update = asyncHandler(async (req, res) => {
   const id = encodeURIComponent(req.params.id);
-  const result = await autosend.rest(`webhooks/${id}`, {
+  const result = await autosend.rest(`/webhooks/${id}`, {
     method: HTTP_METHODS.PUT,
     body: JSON.stringify(req.body),
   });
@@ -38,7 +38,7 @@ export const update = asyncHandler(async (req, res) => {
 // DELETE /webhooks/:id
 const deleteHandler = asyncHandler(async (req, res) => {
   const id = encodeURIComponent(req.params.id);
-  const result = await autosend.rest(`webhooks/${id}`, {
+  const result = await autosend.rest(`/webhooks/${id}`, {
     method: HTTP_METHODS.DELETE,
   });
   sendResult(res, result);
@@ -48,7 +48,7 @@ const deleteHandler = asyncHandler(async (req, res) => {
 export const listDeliveryLogs = asyncHandler(async (req, res) => {
   const id = encodeURIComponent(req.params.id);
   const result = await autosend.rest(
-    `webhooks/${id}/logs${toQueryString(req.query)}`
+    `/webhooks/${id}/logs${toQueryString(req.query)}`
   );
   sendResult(res, result);
 });
@@ -57,7 +57,7 @@ export const listDeliveryLogs = asyncHandler(async (req, res) => {
 // Body: { event, data } — the event type to redeliver and its payload.
 export const resend = asyncHandler(async (req, res) => {
   const id = encodeURIComponent(req.params.id);
-  const result = await autosend.rest(`webhooks/${id}/resend`, {
+  const result = await autosend.rest(`/webhooks/${id}/resend`, {
     method: HTTP_METHODS.POST,
     body: JSON.stringify(req.body),
   });
@@ -67,7 +67,7 @@ export const resend = asyncHandler(async (req, res) => {
 // GET /webhooks/:id/reveal
 export const revealSecret = asyncHandler(async (req, res) => {
   const id = encodeURIComponent(req.params.id);
-  const result = await autosend.rest(`webhooks/${id}/reveal`);
+  const result = await autosend.rest(`/webhooks/${id}/reveal`);
   sendResult(res, result);
 });
 

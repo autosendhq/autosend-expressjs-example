@@ -5,7 +5,7 @@ import { sendResult, toQueryString } from "../utils/http.js";
 
 // POST /custom-fields
 export const create = asyncHandler(async (req, res) => {
-  const result = await autosend.rest("custom-fields", {
+  const result = await autosend.rest("/custom-fields", {
     method: HTTP_METHODS.POST,
     body: JSON.stringify(req.body),
   });
@@ -15,7 +15,7 @@ export const create = asyncHandler(async (req, res) => {
 // GET /custom-fields
 export const list = asyncHandler(async (req, res) => {
   const result = await autosend.rest(
-    `custom-fields${toQueryString(req.query)}`
+    `/custom-fields${toQueryString(req.query)}`
   );
   sendResult(res, result);
 });
@@ -23,14 +23,14 @@ export const list = asyncHandler(async (req, res) => {
 // GET /custom-fields/:name
 export const get = asyncHandler(async (req, res) => {
   const name = encodeURIComponent(req.params.name);
-  const result = await autosend.rest(`custom-fields/fieldName/${name}`);
+  const result = await autosend.rest(`/custom-fields/fieldName/${name}`);
   sendResult(res, result);
 });
 
 // DELETE /custom-fields/:name
 const deleteHandler = asyncHandler(async (req, res) => {
   const name = encodeURIComponent(req.params.name);
-  const result = await autosend.rest(`custom-fields/fieldName/${name}`, {
+  const result = await autosend.rest(`/custom-fields/fieldName/${name}`, {
     method: HTTP_METHODS.DELETE,
   });
   sendResult(res, result);

@@ -5,7 +5,7 @@ import { sendResult, toQueryString } from "../utils/http.js";
 
 // POST /templates
 export const create = asyncHandler(async (req, res) => {
-  const result = await autosend.rest("templates", {
+  const result = await autosend.rest("/templates", {
     method: HTTP_METHODS.POST,
     body: JSON.stringify(req.body),
   });
@@ -14,7 +14,7 @@ export const create = asyncHandler(async (req, res) => {
 
 // GET /templates
 export const list = asyncHandler(async (req, res) => {
-  const result = await autosend.rest(`templates${toQueryString(req.query)}`);
+  const result = await autosend.rest(`/templates${toQueryString(req.query)}`);
   sendResult(res, result);
 });
 
@@ -22,7 +22,7 @@ export const list = asyncHandler(async (req, res) => {
 // Query: ?query=welcome
 export const search = asyncHandler(async (req, res) => {
   const result = await autosend.rest(
-    `templates/search${toQueryString(req.query)}`
+    `/templates/search${toQueryString(req.query)}`
   );
   sendResult(res, result);
 });
@@ -30,14 +30,14 @@ export const search = asyncHandler(async (req, res) => {
 // GET /templates/:id
 export const get = asyncHandler(async (req, res) => {
   const id = encodeURIComponent(req.params.id);
-  const result = await autosend.rest(`templates/${id}`);
+  const result = await autosend.rest(`/templates/${id}`);
   sendResult(res, result);
 });
 
 // PUT /templates/:id
 export const update = asyncHandler(async (req, res) => {
   const id = encodeURIComponent(req.params.id);
-  const result = await autosend.rest(`templates/${id}`, {
+  const result = await autosend.rest(`/templates/${id}`, {
     method: HTTP_METHODS.PUT,
     body: JSON.stringify(req.body),
   });
@@ -47,7 +47,7 @@ export const update = asyncHandler(async (req, res) => {
 // DELETE /templates/:id
 const deleteHandler = asyncHandler(async (req, res) => {
   const id = encodeURIComponent(req.params.id);
-  const result = await autosend.rest(`templates/${id}`, {
+  const result = await autosend.rest(`/templates/${id}`, {
     method: HTTP_METHODS.DELETE,
   });
   sendResult(res, result);
@@ -56,7 +56,7 @@ const deleteHandler = asyncHandler(async (req, res) => {
 // PATCH /templates/:id/preview-text
 export const updatePreviewText = asyncHandler(async (req, res) => {
   const id = encodeURIComponent(req.params.id);
-  const result = await autosend.rest(`templates/${id}/preview-text`, {
+  const result = await autosend.rest(`/templates/${id}/preview-text`, {
     method: HTTP_METHODS.PATCH,
     body: JSON.stringify(req.body),
   });

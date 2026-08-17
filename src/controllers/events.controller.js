@@ -5,7 +5,7 @@ import { sendResult, toQueryString } from "../utils/http.js";
 
 // POST /events
 export const create = asyncHandler(async (req, res) => {
-  const result = await autosend.rest("events", {
+  const result = await autosend.rest("/events", {
     method: HTTP_METHODS.POST,
     body: JSON.stringify(req.body),
   });
@@ -14,21 +14,21 @@ export const create = asyncHandler(async (req, res) => {
 
 // GET /events
 export const list = asyncHandler(async (req, res) => {
-  const result = await autosend.rest(`events${toQueryString(req.query)}`);
+  const result = await autosend.rest(`/events${toQueryString(req.query)}`);
   sendResult(res, result);
 });
 
 // GET /events/eventName/:name
 export const get = asyncHandler(async (req, res) => {
   const name = encodeURIComponent(req.params.name);
-  const result = await autosend.rest(`events/eventName/${name}`);
+  const result = await autosend.rest(`/events/eventName/${name}`);
   sendResult(res, result);
 });
 
 // PATCH /events/eventName/:name
 export const update = asyncHandler(async (req, res) => {
   const name = encodeURIComponent(req.params.name);
-  const result = await autosend.rest(`events/eventName/${name}`, {
+  const result = await autosend.rest(`/events/eventName/${name}`, {
     method: HTTP_METHODS.PATCH,
     body: JSON.stringify(req.body),
   });
@@ -38,7 +38,7 @@ export const update = asyncHandler(async (req, res) => {
 // DELETE /events/eventName/:name
 const deleteHandler = asyncHandler(async (req, res) => {
   const name = encodeURIComponent(req.params.name);
-  const result = await autosend.rest(`events/eventName/${name}`, {
+  const result = await autosend.rest(`/events/eventName/${name}`, {
     method: HTTP_METHODS.DELETE,
   });
   sendResult(res, result);
@@ -47,7 +47,7 @@ const deleteHandler = asyncHandler(async (req, res) => {
 // POST /events/send
 // Body: { eventName, email, data? }
 export const send = asyncHandler(async (req, res) => {
-  const result = await autosend.rest("events/send", {
+  const result = await autosend.rest("/events/send", {
     method: HTTP_METHODS.POST,
     body: JSON.stringify(req.body),
   });
